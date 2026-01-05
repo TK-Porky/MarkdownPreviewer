@@ -1,0 +1,154 @@
+:root {
+    --bg-color: #1e1e1e;
+    --sidebar-bg: #252525;
+    --text-color: #dcddde;
+    --accent-color: #7b59ad; /* Le violet d'Obsidian */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Barre de menu personnalisée */
+.toolbar {
+    background: var(--sidebar-bg);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+    -webkit-app-region: drag; /* Permet de déplacer la fenêtre */
+}
+
+button {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    -webkit-app-region: no-drag; /* Empêche le clic de déplacer la fenêtre */
+}
+
+.container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+#editor, #preview {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+    line-height: 1.6;
+}
+
+#editor {
+    background: var(--bg-color);
+    color: #abb2bf;
+    border: none;
+    border-right: 1px solid #333;
+    resize: none;
+    outline: none;
+    font-family: 'Fira Code', 'Courier New', monospace;
+}
+
+/* Style du rendu Markdown */
+#preview {
+    background: var(--bg-color);
+}
+
+#preview h1, #preview h2 {
+    color: var(--accent-color);
+}
+
+#preview code {
+    background: #2d2d2d;
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    color: #e06c75;
+}
+
+.window-controls {
+    display: flex;
+    -webkit-app-region: no-drag; /* Très important pour pouvoir cliquer */
+}
+
+.ctrl-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    padding: 5px 12px;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.ctrl-btn:hover {
+    background: #333;
+}
+
+.close-btn:hover {
+    background: #e81123 !important; /* Rouge classique pour la fermeture */
+    color: white;
+}
+
+.actions button {
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+@media print {
+    /* Cache l'éditeur et la barre d'outils lors de l'impression */
+    #editor, .toolbar {
+        display: none;
+    }
+    /* Force le contenu de l'aperçu à prendre toute la page */
+    #preview {
+        background: white !important;
+        color: black !important;
+        width: 100%;
+        padding: 0;
+    }
+}
+
+.tabs-bar {
+    display: flex;
+    background: var(--sidebar-bg);
+    border-bottom: 1px solid #333;
+    overflow-x: auto;
+}
+
+.tab {
+    padding: 8px 20px;
+    background: #2d2d2d;
+    border-right: 1px solid #1e1e1e;
+    cursor: pointer;
+    font-size: 13px;
+    color: #999;
+    display: flex;
+    align-items: center;
+    min-width: 100px;
+    justify-content: space-between;
+}
+
+.tab.active {
+    background: var(--bg-color);
+    color: var(--text-color);
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.close-tab {
+    margin-left: 10px;
+    font-size: 10px;
+}
+
+.close-tab:hover {
+    color: #e06c75;
+}
